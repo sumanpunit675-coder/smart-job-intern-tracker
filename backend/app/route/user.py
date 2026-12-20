@@ -32,33 +32,66 @@ def create_user(user:UserCreate,db:Session=Depends(get_db)):
 
 @router.post("/login")
 def login_user(
-    user_data:UserLogin,
-    db:Session=Depends(get_db)
+    user_data: UserLogin,
+    response: Response,
+    db: Session = Depends(get_db)
 ):
-    existing_user=(db.query(User).filter(User.email==user_data.email)
-                   .first())
+    existing_user = (
+        db.query(User)
+        .filter(User.email == user_data.email)
+        .first()
+    )
 
     if not existing_user:
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
-    is_password_correct=verify_password(user_data.password,existing_user.password)
+
+    is_password_correct = verify_password(
+        user_data.password,
+        existing_user.password
+    )
 
     if not is_password_correct:
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
 
-    access_token=create_access_token(user_id=existing_user.id)
-    return{
-        "message":"Login successful",
-        "access_token": access_token,
-        "token_type": "bearer",
-        "user_id":existing_user.id,
-        "user_name":existing_user.name,
-        "user_email":existing_user.email
+    access_token = create_access_token(
+        user_id=existing_user.id
+    )
+
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=False,  # Local development: HTTP
+        samesite="lax",
+        path="/"
+    )
+
+    return {
+        "message": "Login successful",
+        "user_id": existing_user.id,
+        "user_name": existing_user.name,
+        "user_email": existing_user.email
+    }
+
+
+@router.post("/logout")
+def logout_user(response: Response):
+    response.delete_cookie(
+        key="access_token",
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        path="/"
+    )
+
+    return {
+        "message": "Logout successful"
     }
 
 
