@@ -1,0 +1,255 @@
+
+@import "tailwindcss";
+
+/* LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #25252e 0%, #15151b 65%, #101014 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+.login-brand {
+  position: absolute;
+  top: 28px;
+  left: 35px;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.login-brand span {
+  color: #20e5ee;
+}
+
+.login-frame {
+  width: 100%;
+  max-width: 460px;
+  padding: 2px;
+  border-radius: 24px;
+  background: conic-gradient(
+    from var(--login-angle, 0deg),
+    #25252e 0deg,
+    #25252e 100deg,
+    #24e7ee 130deg,
+    #25252e 165deg,
+    #25252e 245deg,
+    #ff2368 275deg,
+    #25252e 315deg
+  );
+  animation: login-border 5s linear infinite;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes login-border {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.login-card {
+  background: #202027;
+  border: 1px solid #34343d;
+  border-radius: 22px;
+  padding: 48px 38px;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.login-symbols {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #ff2368;
+  font-size: 26px;
+  text-shadow: 0 0 12px #ff2368;
+  margin-bottom: 8px;
+}
+
+.login-heading h1 {
+  font-size: 27px;
+  letter-spacing: 7px;
+  margin: 0;
+  color: white;
+}
+
+.login-heading p {
+  color: #a5a5b0;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 20px;
+  border: 2px solid #b8b8c0;
+  border-radius: 50px;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.login-form input::placeholder {
+  color: #92929e;
+}
+
+.login-form input:focus {
+  border-color: #24e7ee;
+  box-shadow: 0 0 12px rgba(36, 231, 238, 0.3);
+}
+
+.login-password-wrapper {
+  position: relative;
+}
+
+.login-password-wrapper input {
+  padding-right: 70px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #24e7ee;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-submit {
+  width: 90%;
+  align-self: center;
+  border: none;
+  border-radius: 50px;
+  padding: 16px;
+  background: #24e7ee;
+  color: #14252b;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(36, 231, 238, 0.25);
+  transition: 0.25s ease;
+}
+
+.login-submit:hover {
+  background: #68f5f8;
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(36, 231, 238, 0.5);
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.login-links button,
+.login-links a {
+  border: none;
+  background: transparent;
+  color: #e4e4eb;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.login-links a {
+  color: #ff3977;
+}
+
+.login-links button:hover,
+.login-links a:hover {
+  text-decoration: underline;
+}
+
+.login-error,
+.login-message {
+  font-size: 13px;
+  text-align: center;
+  margin: -8px 0 0;
+}
+
+.login-error {
+  color: #ff668a;
+}
+
+.login-message {
+  color: #24e7ee;
+}
+
+.login-footer {
+  color: #777783;
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 500px) {
+  .login-page {
+    padding: 90px 18px 25px;
+  }
+
+  .login-brand {
+    top: 25px;
+    left: 22px;
+  }
+
+  .login-card {
+    padding: 38px 22px;
+  }
+
+  .login-heading h1 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-frame {
+    animation: none;
+  }
+
+  .login-submit {
+    transition: none;
+  }
+}
